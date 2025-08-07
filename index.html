@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Havish Unban Countdown</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #121212;
+            color: #fff;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .countdown-container {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            max-width: 500px;
+            width: 90%;
+        }
+        h1 {
+            margin: 0 0 20px;
+            color: #4CAF50;
+        }
+        .countdown {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 20px 0;
+        }
+        .countdown span {
+            display: inline-block;
+            min-width: 60px;
+        }
+        .target-date {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+        .progress-bar {
+            height: 10px;
+            background: #333;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .progress {
+            height: 100%;
+            background: #4CAF50;
+            width: 0%;
+            transition: width 1s linear;
+        }
+        .floating-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-bg">⏳</div>
+    <div class="countdown-container">
+        <h1>HAVISH UNBAN TIMER</h1>
+        <div class="countdown" id="countdown">--d --h --m --s</div>
+        <div class="target-date">January 29, 2026, 1:27 PM</div>
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+    </div>
+
+    <script>
+        const targetDate = new Date("2026-01-29T13:27:00");
+        const countdownEl = document.getElementById('countdown');
+        const progressEl = document.getElementById('progress');
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                countdownEl.innerHTML = "UNBANNED! 🎯";
+                progressEl.style.width = "100%";
+                return;
+            }
+
+            const totalDays = Math.ceil((targetDate - new Date("2025-08-08")) / (1000 * 60 * 60 * 24));
+            const daysLeft = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            countdownEl.innerHTML = `
+                <span>${daysLeft}d</span> 
+                <span>${hours}h</span> 
+                <span>${minutes}m</span> 
+                <span>${seconds}s</span>
+            `;
+
+            const progressPercent = 100 - (daysLeft / totalDays * 100);
+            progressEl.style.width = `${progressPercent}%`;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
